@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHO KNOWS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:wght@300;400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0710;
+    --surface: #160d1c;
+    --surface2: #1e1128;
+    --border: rgba(220, 130, 200, 0.1);
+    --accent: #f0a8d8;
+    --accent2: #c060a8;
+    --text: #f5e8f5;
+    --muted: #7a5070;
+    --dim: #c090b8;
+    --nav-bg: #1e1128;
+    --nav-border: rgba(240, 168, 216, 0.15);
+  }
+
+  body.theme-pastel {
+    --bg: #fdf6fb;
+    --surface: #fff0f8;
+    --surface2: #ffe8f5;
+    --border: rgba(220, 150, 200, 0.22);
+    --accent: #d46fa8;
+    --accent2: #c0508e;
+    --text: #2d1a28;
+    --muted: #b07a9e;
+    --dim: #5c3655;
+    --nav-bg: #ffe4f5;
+    --nav-border: rgba(200, 100, 160, 0.3);
+  }
+
+  body.theme-dark {
+    --bg: #0d0710;
+    --surface: #160d1c;
+    --surface2: #1e1128;
+    --border: rgba(220, 130, 200, 0.1);
+    --accent: #f0a8d8;
+    --accent2: #c060a8;
+    --text: #f5e8f5;
+    --muted: #7a5070;
+    --dim: #c090b8;
+    --nav-bg: #1e1128;
+    --nav-border: rgba(240, 168, 216, 0.15);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* ══════════════════════════════
+     TERMS PAGE
+  ══════════════════════════════ */
+  #terms-page {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg);
+    z-index: 200;
+    animation: fadeIn 0.6s ease;
+  }
+
+  .terms-container {
+    width: min(580px, 92vw);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 44px;
+    position: relative;
+    box-shadow: 0 0 80px rgba(192, 80, 168, 0.1);
+  }
+
+  .terms-container::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 40px; right: 40px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent2), transparent);
+    border-radius: 2px;
+  }
+
+  .terms-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .terms-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .terms-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .terms-scroll {
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 28px;
+  }
+
+  .terms-scroll::-webkit-scrollbar { width: 3px; }
+  .terms-scroll::-webkit-scrollbar-track { background: transparent; }
+  .terms-scroll::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 2px; }
+
+  .terms-rule {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .terms-rule:last-child { border-bottom: none; }
+
+  .rule-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent2);
+    min-width: 20px;
+    margin-top: 1px;
+    letter-spacing: 0.05em;
+  }
+
+  .rule-text { font-size: 13.5px; color: var(--dim); line-height: 1.6; }
+  .rule-text strong { color: var(--text); font-weight: 500; }
+
+  .terms-footer { display: flex; gap: 12px; align-items: center; }
+
+  .btn-agree {
+    flex: 1;
+    background: var(--accent2);
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+
+  .btn-agree:hover {
+    background: #d070b8;
+    box-shadow: 0 0 28px rgba(192,80,168,0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-decline {
+    padding: 14px 18px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-decline:hover { border-color: rgba(255,255,255,0.2); color: var(--dim); }
+
+  #decline-msg {
+    display: none;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ══════════════════════════════
+     THEME SELECTOR PAGE
+  ══════════════════════════════ */
+  #theme-page {
+    position: fixed; inset: 0;
+    display: none;
+    align-items: center; justify-content: center;
+    background: var(--bg);
+    z-index: 150;
+  }
+
+  #theme-page.visible {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .theme-container {
+    width: min(560px, 92vw);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 50px 44px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 80px rgba(192, 80, 168, 0.12);
+  }
+
+  .theme-container::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 40px; right: 40px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent2), transparent);
+    border-radius: 2px;
+  }
+
+  .theme-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .theme-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .theme-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+
+  .theme-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .theme-card {
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 18px 20px;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theme-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(0,0,0,0.18); }
+  .theme-card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,80,160,0.18); }
+
+  .theme-card-pastel { background: linear-gradient(145deg, #fff0f8, #fce4f4); }
+  .theme-card-dark   { background: linear-gradient(145deg, #160d1c, #0d0710); }
+
+  .theme-preview {
+    width: 100%; height: 76px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .preview-pastel { background: linear-gradient(135deg, #fce8f8, #f0d0ee); }
+  .preview-pastel::before {
+    content: '';
+    position: absolute;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle, rgba(212,111,168,0.45), transparent 70%);
+    top: 8px; left: 50%; transform: translateX(-50%);
+  }
+  .preview-pastel::after {
+    content: 'Who Knows';
+    position: absolute;
+    bottom: 8px; left: 50%; transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 10px;
+    color: #c0508e;
+    white-space: nowrap;
+  }
+
+  .preview-dark { background: linear-gradient(135deg, #160d1c, #0d0710); }
+  .preview-dark::before {
+    content: '';
+    position: absolute;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle, rgba(192,96,168,0.55), transparent 70%);
+    top: 8px; left: 50%; transform: translateX(-50%);
+  }
+  .preview-dark::after {
+    content: 'Who Knows';
+    position: absolute;
+    bottom: 8px; left: 50%; transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 10px;
+    color: #f0a8d8;
+    white-space: nowrap;
+  }
+
+  .theme-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .theme-card-pastel .theme-label { color: #c0508e; }
+  .theme-card-dark   .theme-label { color: #f0a8d8; }
+
+  .theme-desc { font-size: 12px; line-height: 1.5; }
+  .theme-card-pastel .theme-desc { color: #b07a9e; }
+  .theme-card-dark   .theme-desc { color: #7a5070; }
+
+  .theme-check {
+    position: absolute; top: 12px; right: 12px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent2);
+    display: none;
+    align-items: center; justify-content: center;
+    font-size: 11px; color: #fff;
+  }
+
+  .theme-card.selected .theme-check { display: flex; }
+
+  .btn-enter {
+    width: 100%;
+    background: var(--accent2);
+    color: #fff;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .btn-enter.ready { opacity: 1; pointer-events: all; }
+  .btn-enter.ready:hover {
+    background: #d070b8;
+    box-shadow: 0 0 28px rgba(192,80,142,0.45);
+    transform: translateY(-1px);
+  }
+
+  /* ══════════════════════════════
+     MAIN APP
+  ══════════════════════════════ */
+  #app {
+    display: none;
+    flex-direction: column;
+    height: 100vh;
+    animation: fadeIn 0.7s ease;
+  }
+
+  #app.visible { display: flex; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; align-items: center;
+    padding: 0 40px;
+    height: 80px;
+    border-bottom: 1px solid var(--nav-border);
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    gap: 4px;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.4s ease, border-color 0.4s ease;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+  }
+
+  nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--accent2) 40%, var(--accent) 60%, transparent 100%);
+    opacity: 0.5;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-right: auto;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-link {
+    padding: 10px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+    border: none; background: transparent;
+  }
+
+  .nav-link:hover { color: var(--text); background: rgba(200,100,160,0.12); }
+  .nav-link.active { color: var(--accent); background: rgba(192,80,168,0.15); }
+
+  /* ── HERO ── */
+  .hero {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(192,80,168,0.13) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(60px, 12vw, 136px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--text);
+    position: relative;
+    animation: slideUp 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .hero-sub {
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    animation: slideUp 0.8s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .hero-cta {
+    margin-top: 40px;
+    display: flex; gap: 12px;
+    animation: slideUp 0.8s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .hero-sparkle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 20px;
+    opacity: 0;
+    animation: sparkleFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes sparkleFloat {
+    0%   { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+    30%  { opacity: 0.55; }
+    70%  { opacity: 0.35; }
+    100% { opacity: 0; transform: translateY(-70px) scale(1.2) rotate(20deg); }
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    background: var(--accent2);
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: #d070b8;
+    box-shadow: 0 0 28px rgba(192,80,168,0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent2); color: var(--text); }
+
+  /* ── PANELS ── */
+  .panel {
+    display: none;
+    flex: 1; overflow-y: auto;
+    padding: 44px 40px;
+  }
+
+  .panel.active { display: block; }
+  .panel::-webkit-scrollbar { width: 3px; }
+  .panel::-webkit-scrollbar-thumb { background: var(--accent2); }
+
+  .panel-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 26px;
+    color: var(--text);
+  }
+
+  /* ── POST FORM ── */
+  .post-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    max-width: 620px;
+  }
+
+  .post-form textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    resize: none;
+    height: 120px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .post-form textarea::placeholder { color: var(--muted); }
+  .post-form textarea:focus { border-color: var(--accent2); }
+
+  .post-form-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 14px;
+  }
+
+  .char-count { font-size: 12px; color: var(--muted); }
+
+  /* ── TIMELINE ── */
+  .post-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    max-width: 620px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .post-card:hover {
+    border-color: rgba(200,100,160,0.3);
+    box-shadow: 0 4px 20px rgba(192,80,168,0.08);
+  }
+
+  .post-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: 0.06em;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .post-body { font-size: 14px; color: var(--dim); line-height: 1.7; }
+  .post-actions { display: flex; gap: 16px; margin-top: 14px; }
+
+  .post-action {
+    font-size: 11px; color: var(--muted);
+    cursor: pointer; letter-spacing: 0.05em;
+    transition: color 0.2s;
+    background: none; border: none;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .post-action:hover { color: var(--accent); }
+
+  /* ── DISCUSSIONS ── */
+  .disc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 26px;
+    margin-bottom: 12px;
+    max-width: 620px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .disc-item:hover {
+    border-color: rgba(200,100,160,0.3);
+    background: var(--surface2);
+    box-shadow: 0 4px 20px rgba(192,80,168,0.06);
+  }
+
+  .disc-topic { font-size: 14px; color: var(--text); font-weight: 500; }
+  .disc-count {
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.05em;
+    font-family: 'Syne', sans-serif;
+    white-space: nowrap;
+    margin-left: 16px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ TERMS PAGE ═══════════════════ -->
+<div id="terms-page">
+  <div class="terms-container">
+    <div class="terms-eyebrow">✦ before you enter ✦</div>
+    <div class="terms-title">Terms & Conditions</div>
+    <div class="terms-subtitle">Please read and agree to continue.</div>
+
+    <div class="terms-scroll">
+      <div class="terms-rule">
+        <span class="rule-num">01</span>
+        <span class="rule-text"><strong>No bullying, harassment, or hate speech.</strong> Treat every person here with basic respect. Targeted attacks on any individual or group are not tolerated.</span>
+      </div>
+      <div class="terms-rule">
+        <span class="rule-num">02</span>
+        <span class="rule-text"><strong>Protect personal information.</strong> Do not share your own or anyone else's personal details without clear consent.</span>
+      </div>
+      <div class="terms-rule">
+        <span class="rule-num">03</span>
+        <span class="rule-text"><strong>No threats or harmful content.</strong> Content intended to threaten, incite harm, or endanger others will be removed immediately.</span>
+      </div>
+      <div class="terms-rule">
+        <span class="rule-num">04</span>
+        <span class="rule-text"><strong>No spam or advertising.</strong> Keep posts genuine. Unsolicited promotions, links, or repetitive content will be removed.</span>
+      </div>
+      <div class="terms-rule">
+        <span class="rule-num">05</span>
+        <span class="rule-text"><strong>Respect all users.</strong> Differences in opinion are welcome — hostility is not. Engage thoughtfully.</span>
+      </div>
+      <div class="terms-rule">
+        <span class="rule-num">06</span>
+        <span class="rule-text"><strong>Posts may be removed.</strong> Any content violating these rules may be taken down without notice or explanation.</span>
+      </div>
+      <div class="terms-rule">
+        <span class="rule-num">07</span>
+        <span class="rule-text"><strong>Safe and judgment-free space.</strong> WHO KNOWS exists for you to speak freely — that freedom comes with shared responsibility to keep it safe for everyone.</span>
+      </div>
+    </div>
+
+    <div class="terms-footer">
+      <button class="btn-agree" onclick="agreeTerms()">I Agree ✦</button>
+      <button class="btn-decline" onclick="declineTerms()">Decline</button>
+    </div>
+    <div id="decline-msg">You must agree to the terms to enter WHO KNOWS.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ THEME SELECTOR PAGE ═══════════════════ -->
+<div id="theme-page">
+  <div class="theme-container">
+    <div class="theme-eyebrow">✦ almost there ✦</div>
+    <div class="theme-heading">Pick your vibe</div>
+    <div class="theme-sub">How do you want WHO KNOWS to look for you?</div>
+
+    <div class="theme-options">
+      <div class="theme-card theme-card-pastel" onclick="selectTheme('pastel', this)">
+        <div class="theme-check">✓</div>
+        <div class="theme-preview preview-pastel"></div>
+        <div class="theme-label">🌸 Pastel</div>
+        <div class="theme-desc">Soft pinks, creamy whites — warm and dreamy</div>
+      </div>
+      <div class="theme-card theme-card-dark" onclick="selectTheme('dark', this)">
+        <div class="theme-check">✓</div>
+        <div class="theme-preview preview-dark"></div>
+        <div class="theme-label">🌙 Dark</div>
+        <div class="theme-desc">Deep plum, moody purple — mysterious and sleek</div>
+      </div>
+    </div>
+
+    <button class="btn-enter" id="btn-enter" onclick="enterApp()">Enter WHO KNOWS ✦</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ MAIN APP ═══════════════════ -->
+<div id="app">
+  <nav>
+    <div class="nav-logo">Who<span>·</span>Knows</div>
+    <button class="nav-link active" onclick="showView('home')">Home</button>
+    <button class="nav-link" onclick="showView('post')">Post</button>
+    <button class="nav-link" onclick="showView('timeline')">Timeline</button>
+    <button class="nav-link" onclick="showView('discussions')">Discussions</button>
+  </nav>
+
+  <!-- HOME HERO -->
+  <div class="hero" id="view-home">
+    <div class="hero-title">Who Knows</div>
+    <div class="hero-sub">Say what you want. No one's judging here.</div>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showView('post')">Say Something ✦</button>
+      <button class="btn-ghost" onclick="showView('timeline')">See What's Here</button>
+    </div>
+  </div>
+
+  <!-- POST VIEW -->
+  <div class="panel" id="view-post">
+    <div class="panel-title">Post</div>
+    <div class="post-form">
+      <textarea id="post-input" placeholder="Say whatever's on your mind..." maxlength="500" oninput="updateCount()"></textarea>
+      <div class="post-form-footer">
+        <span class="char-count"><span id="char-num">0</span> / 500</span>
+        <button class="btn-primary" onclick="submitPost()">Post it ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE VIEW -->
+  <div class="panel" id="view-timeline">
+    <div class="panel-title">Timeline</div>
+    <div id="timeline-feed">
+      <div class="post-card">
+        <div class="post-meta">ANONYMOUS · JUST NOW</div>
+        <div class="post-body">why do people act like they're fine when they're clearly not. let's just be real for once</div>
+        <div class="post-actions">
+          <button class="post-action">♡ 14</button>
+          <button class="post-action">↩ Reply</button>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-meta">ANONYMOUS · 3 MIN AGO</div>
+        <div class="post-body">idk who needs to hear this but you're doing okay. seriously.</div>
+        <div class="post-actions">
+          <button class="post-action">♡ 38</button>
+          <button class="post-action">↩ Reply</button>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-meta">ANONYMOUS · 11 MIN AGO</div>
+        <div class="post-body">can't stop thinking about the ocean at 3am. the concept of it, not like, physically being there</div>
+        <div class="post-actions">
+          <button class="post-action">♡ 21</button>
+          <button class="post-action">↩ Reply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCUSSIONS VIEW -->
+  <div class="panel" id="view-discussions">
+    <div class="panel-title">Discussions</div>
+    <div class="disc-item">
+      <span class="disc-topic">Do you think anyone truly knows themselves?</span>
+      <span class="disc-count">47 replies</span>
+    </div>
+    <div class="disc-item">
+      <span class="disc-topic">Things you've never told anyone out loud</span>
+      <span class="disc-count">112 replies</span>
+    </div>
+    <div class="disc-item">
+      <span class="disc-topic">Is honesty always worth it?</span>
+      <span class="disc-count">83 replies</span>
+    </div>
+    <div class="disc-item">
+      <span class="disc-topic">Unpopular opinions (be respectful)</span>
+      <span class="disc-count">204 replies</span>
+    </div>
+    <div class="disc-item">
+      <span class="disc-topic">Something you wish people understood about you</span>
+      <span class="disc-count">61 replies</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  function agreeTerms() {
+    const tp = document.getElementById('terms-page');
+    const themePage = document.getElementById('theme-page');
+    tp.style.opacity = '0';
+    tp.style.transition = 'opacity 0.5s ease';
+    setTimeout(() => {
+      tp.style.display = 'none';
+      themePage.classList.add('visible');
+    }, 500);
+  }
+
+  function declineTerms() {
+    document.getElementById('decline-msg').style.display = 'block';
+  }
+
+  let chosenTheme = null;
+
+  function selectTheme(theme, cardEl) {
+    document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
+    cardEl.classList.add('selected');
+    chosenTheme = theme;
+    document.getElementById('btn-enter').classList.add('ready');
+  }
+
+  function enterApp() {
+    if (!chosenTheme) return;
+    const themePage = document.getElementById('theme-page');
+    const app = document.getElementById('app');
+
+    document.body.classList.remove('theme-pastel', 'theme-dark');
+    document.body.classList.add('theme-' + chosenTheme);
+
+    themePage.style.opacity = '0';
+    themePage.style.transition = 'opacity 0.5s ease';
+    setTimeout(() => {
+      themePage.classList.remove('visible');
+      themePage.style.display = 'none';
+      app.classList.add('visible');
+      if (chosenTheme === 'pastel') addSparkles();
+    }, 500);
+  }
+
+  function addSparkles() {
+    const hero = document.getElementById('view-home');
+    if (!hero) return;
+    const emojis = ['✦', '✿', '♡', '✧', '❀', '꩜'];
+    emojis.forEach((em, i) => {
+      const s = document.createElement('div');
+      s.className = 'hero-sparkle';
+      s.textContent = em;
+      s.style.left = (10 + i * 15) + '%';
+      s.style.top  = (15 + (i % 3) * 25) + '%';
+      s.style.animationDelay = (i * 0.65) + 's';
+      s.style.animationDuration = (3 + i * 0.4) + 's';
+      hero.appendChild(s);
+    });
+  }
+
+  function showView(name) {
+    ['home','post','timeline','discussions'].forEach(v => {
+      const el = document.getElementById('view-' + v);
+      if (!el) return;
+      el.style.display = 'none';
+      el.classList.remove('active');
+    });
+
+    const target = document.getElementById('view-' + name);
+    if (!target) return;
+
+    if (name === 'home') {
+      target.style.display = 'flex';
+    } else {
+      target.style.display = 'block';
+      target.classList.add('active');
+    }
+
+    document.querySelectorAll('.nav-link').forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.textContent.trim().toLowerCase() === name) {
+        btn.classList.add('active');
+      }
+    });
+  }
+
+  function updateCount() {
+    const input = document.getElementById('post-input');
+    document.getElementById('char-num').textContent = input.value.length;
+  }
+
+  function submitPost() {
+    const input = document.getElementById('post-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const feed = document.getElementById('timeline-feed');
+    const card = document.createElement('div');
+    card.className = 'post-card';
+    card.style.animation = 'slideUp 0.4s ease';
+    card.innerHTML = `
+      <div class="post-meta">ANONYMOUS · JUST NOW</div>
+      <div class="post-body">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+      <div class="post-actions">
+        <button class="post-action">♡ 0</button>
+        <button class="post-action">↩ Reply</button>
+      </div>`;
+    feed.prepend(card);
+    input.value = '';
+    document.getElementById('char-num').textContent = '0';
+    showView('timeline');
+  }
+</script>
+</body>
+</html>
